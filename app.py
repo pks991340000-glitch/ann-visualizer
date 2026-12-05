@@ -252,7 +252,7 @@ with tab_flow:
         st.code(f"Flatten Shape: (784,)\n활성 픽셀(>0.2): {(flat > 0.2).sum()}개", language="text")
 
     # STEP 2: 은닉층 1
-with col2:
+    with col2:
         st.markdown("### ② 은닉층 1 (Dense)")
         st.caption(f"{h1_units} 뉴런 · ReLU · Dropout({dropout_rate})")
         if st.session_state.step_stage >= 2:

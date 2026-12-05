@@ -252,12 +252,16 @@ with tab_flow:
         st.code(f"Flatten Shape: (784,)\n활성 픽셀(>0.2): {(flat > 0.2).sum()}개", language="text")
 
     # STEP 2: 은닉층 1
-    with col2:
+with col2:
         st.markdown("### ② 은닉층 1 (Dense)")
         st.caption(f"{h1_units} 뉴런 · ReLU · Dropout({dropout_rate})")
         if st.session_state.step_stage >= 2:
+            # 8열 격자로 안전하게 reshape (남는 원소가 있으면 0으로 패딩)
+            cols_h1 = 8
+            pad_h1 = (-len(a1_drop)) % cols_h1
+            grid_h1 = np.pad(a1_drop, (0, pad_h1), mode="constant").reshape(-1, cols_h1)
+
             fig2, ax2 = plt.subplots(figsize=(3.5, 3.2))
-            grid_h1 = a1_drop.reshape(-1, 8)
             sns.heatmap(grid_h1, cmap="YlGnBu", cbar=False, ax=ax2, xticklabels=False, yticklabels=False)
             ax2.set_title(f"ReLU 활성화 맵 ({h1_units}개 노드)", fontsize=9)
             st.pyplot(fig2)
